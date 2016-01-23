@@ -5,8 +5,8 @@ Maven:
 ```xml
 <dependency>
   <groupId>com.github.winteryoung</groupId>
-  <artifactId>yanwte</artifactId>
-  <version>1.0.2</version>
+  <artifactId>yanwte-core</artifactId>
+  <version>1.1.0</version>
 </dependency>
 ```
 
