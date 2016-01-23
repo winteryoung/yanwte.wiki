@@ -24,6 +24,32 @@ class BuyQuantityFromService implements BuyQuantityLimit {
 }
 ```
 
+# Extension Combinator
+
+If we want the whole combinator tree to do anything real, it relies on this extension combinator to do any real work. Because all the real work are done by extensions. This combinator wraps an extension, so it becomes a combinator.
+
+```kotlin
+ExtensionPointBuilder(BuyQuantityLimit::class.java).apply {
+    tree = extOfClass(DefaultBuyQuantity::class.java)
+}.buildAndRegister()
+
+val buyQuantityLimit = YanwteContainer.getExtensionPointByClass(BuyQuantityLimit::class.java)!!
+val quantity = buyQuantityLimit.getQuantity(context, merchandise, buyer)
+println(quantity)
+```
+
+This will print the default quantity value.
+
+# Empty Combinator
+
+This combinator does nothing but return null on any input.
+
+```kotlin
+ExtensionPointBuilder(BuyQuantityLimit::class.java).apply {
+    tree = empty()
+}.buildAndRegister()
+```
+
 # Chain Combinator
 
 The chain combinator defines the relationship between the two extensions to be mutually exclusive. If one returns a non-null value, the other can't. *Note*, the chain combinator has the effect of short-circuit, meaning if one combinator returns non-null, all the combinators that appear after it won't get executed. So, order matters.
