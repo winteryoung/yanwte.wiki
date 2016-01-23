@@ -1,4 +1,4 @@
-# How to Write Your Custom Combinators
+# How To Write Your Custom Combinators
 
 If you use Kotlin, use Kotlin's extension method to extend `ExtensionPointBuilder` class, add combinator methods to it. If you use Java, define an utility class and put your combinators there. You can static import them when you use `ExtensionPointBuilder`. Kotlin example is given.
 
