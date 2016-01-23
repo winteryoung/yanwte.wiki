@@ -20,6 +20,8 @@ public interface BuyQuantityLimit {
 }
 ```
 
+**Note**, only SAM (single abstract method) interfaces are supported as extension points.
+
 You may choose an implementation that returns the default value, let's call it an extension.
 
 ```java
