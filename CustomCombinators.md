@@ -22,7 +22,7 @@ internal class ChainCombinator(
 }
 ```
 
-What you need to do now is to add an synatx sugar method to `ExtensionPointBuilder`.
+What you need to do now is to add a synatx sugar method to `ExtensionPointBuilder`.
 
 ```kotlin
 fun ExtensionPointBuilder.chain(vararg nodes: Combinator): Combinator =
