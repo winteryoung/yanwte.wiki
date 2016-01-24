@@ -104,22 +104,17 @@ The above Kotlin code demonstrates how to use a map reduce combinator. *Note* th
 The equivalent Java version is relatively verbose.
 
 ```java
+public class Test {
+    public void foo() {
 new ExtensionPointBuilder<BuyQuantityLimit>(BuyQuantityLimit.class) {{
     setTree(mapReduce(
             Lists.newArrayList(
                     extOfClass(BuyQuantityFromService.class),
                     extOfClass(DefaultBuyQuantity.class)
-            ), new Function1<List<?>, Object>() {
-                @Override
-                public Object invoke(List<?> outputs) {
-                    int sum = 0;
-                    for (Object output : outputs) {
-                        if (output != null) {
-                            sum += (int) output;
-                        }
-                    }
-                    return sum;
-                }
+            ), outputs -> {
+                return Collections.min(outputs, (a, b) -> {
+                    return (Integer) a - (Integer) b;
+                });
             })
     );
 }}.buildAndRegister();
