@@ -12,6 +12,8 @@ Maven:
 
 # Introduction
 
+## Combinators
+
 In business programs, we typically face the problem of extending existing programs. To extend your program, you have to have a point to extend from. The standard way is to define such a point as an interface, called extension point. Say we have an extension point that needs to calculate the maximum quantity that a person can buy.
 
 ```java
@@ -80,11 +82,25 @@ If `BuyQuantityLimitFromService` returns a non-null value, `buyQuantityLimit` re
 
 `chain` is just one of the combinators. Other combinators like `mapReduce` enables you to do custom compositions to extensions. If you want some combinator that doesn't appear in Yanwte, [you can define your own](CustomCombinators). Refer to [combintors](Combinators) to see the complete list of embedded combinators. In essence, these combinators can form a single combinator that is arbitrarily complex to suit your needs.
 
-## ExtensionPointBuilder
+## Extension Point Builder
 
+As illustrated by the above example, `ExtensionPointBuilder` is the tool to link the combinator to the SAM interface you defined. Invoke `buildAndRegister()` at the end to register the extension point (containing the combinator) to the Yanwte container. Yanwte container is the place where extension points (logically represents the SAM interface), extensions are registered, so the Yanwte can know how to find them.
 
+Note the Java example uses a pair of double braces to initialize the extension point builder.
 
-# Restrictions
+```java
+new ExtensionPointBuilder(BuyQuantityLimit.class) {{
+    ...
+}}.buildAndRegister();
+```
+
+This is brought from [jMock](http://www.jmock.org/). This expression allows us to write some initialization code and invoking the members of `ExtensionPointBuilder`.
+
+## Yanwte Container
+
+Yanwte container is the place where extension points and extensions are registered. An extension point must be registered in order to be used. One way to register is like the above example, invoking `buildAndRegister()` method of `ExtensionPointBuilder`. The other is invoking `ExtensionPointBuilder.build()` to get the instance of the extension point. Then manually register it by calling `YanwteContainer.registerExtensionPoint(extensionPoint)`, or `YanwteContainer.INSTANCE.registerExtensionPoint(extensionPoint)` if you use Java.
+
+## Restrictions
 
 Due to the complexity of bytecode instructions on primitive types. Yanwte currently doesn't support primitive types as the parameter types or the return type of an extension interface. But void return type is supported.
 
