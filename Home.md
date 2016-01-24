@@ -94,7 +94,7 @@ new ExtensionPointBuilder<BuyQuantityLimit>(BuyQuantityLimit.class) {{
 }}.buildAndRegister();
 ```
 
-This is brought from [jMock](http://www.jmock.org/). This expression allows us to write some initialization code and invoking the members of `ExtensionPointBuilder`.
+This is bought from [jMock](http://www.jmock.org/). This expression allows us to write some initialization code and invoking the members of `ExtensionPointBuilder`.
 
 ## Yanwte Container
 
