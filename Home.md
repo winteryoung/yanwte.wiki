@@ -78,8 +78,14 @@ int quantity = buyQuantityLimit.getQuantity(context, merchandise, buyer);
 
 If `BuyQuantityLimitFromService` returns a non-null value, `buyQuantityLimit` returns that value. If `BuyQuantityLimitFromService` returns null, `buyQuantityLimit` returns the value returned by `DefaultBuyQuantity`. Like chain of reponsibility, it has the effect of short-circuit.
 
-`chain` is just one of the combinators. Other combinators like `mapReduce` enables you to do all kinds of compositions to extensions. If you want some combinator that doesn't appear in Yanwte, [you can define your own](CustomCombinators). Refer to [combintors](Combinators) to see the complete list of embedded combinators. In essence, these combinators can form a single combinator that is arbitrarily complex to suit your needs.
+`chain` is just one of the combinators. Other combinators like `mapReduce` enables you to do custom compositions to extensions. If you want some combinator that doesn't appear in Yanwte, [you can define your own](CustomCombinators). Refer to [combintors](Combinators) to see the complete list of embedded combinators. In essence, these combinators can form a single combinator that is arbitrarily complex to suit your needs.
+
+## ExtensionPointBuilder
+
+
 
 # Restrictions
 
 Due to the complexity of bytecode instructions on primitive types. Yanwte currently doesn't support primitive types as the parameter types or the return type of an extension interface. But void return type is supported.
+
+# Spring Integration
