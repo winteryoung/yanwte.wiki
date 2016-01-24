@@ -69,7 +69,7 @@ val quantity = buyQuantityLimit.getQuantity(context, merchandise, buyer)
 
 Java
 ```java
-new ExtensionPointBuilder(BuyQuantityLimit.class) {{
+new ExtensionPointBuilder<BuyQuantityLimit>(BuyQuantityLimit.class) {{
     setTree(chain(
             extOfClass(BuyQuantityFromService.class),
             extOfClass(DefaultBuyQuantity.class)
