@@ -101,11 +101,9 @@ ExtensionPointBuilder(BuyQuantityLimit::class.java).apply {
 
 The above Kotlin code demonstrates how to use a map reduce combinator. *Note* the generic type `Integer?` annotated after `mapReduce`. The reason it can be null is that we define the interface in Java, every extension can return null. And `null` in Yanwte has a special meaning. If an extension returns null, it means it cannot handle the current input, leave it to other extensions, it doesn't care.
 
-The equivalent Java version is relatively verbose.
+Here is the Java 8 version.
 
 ```java
-public class Test {
-    public void foo() {
 new ExtensionPointBuilder<BuyQuantityLimit>(BuyQuantityLimit.class) {{
     setTree(mapReduce(
             Lists.newArrayList(
