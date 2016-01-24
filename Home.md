@@ -122,7 +122,7 @@ Say I have a Maven project. All my classes are defined under `com.github.wintery
 </beans>
 ```
 
-No need to define id for those beans. Next, start the Spring framework, run our business logic.
+Note no need to define ids for those beans. Next, start the Spring framework, run our business logic.
 
 ```kotlin
 fun main(args: Array<String>) {
