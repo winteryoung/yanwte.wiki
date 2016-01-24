@@ -67,7 +67,7 @@ val quantity = buyQuantityLimit.getQuantity(context, merchandise, buyer)
 
 Java
 ```java
-new ExtensionPointBuilder(BuyQuantityLimit.class) {{
+new ExtensionPointBuilder<BuyQuantityLimit>(BuyQuantityLimit.class) {{
     setTree(chain(
             extOfClass(BuyQuantityFromService.class),
             extOfClass(DefaultBuyQuantity.class)
@@ -89,7 +89,7 @@ As illustrated by the above example, `ExtensionPointBuilder` is the tool to link
 Note the Java example uses a pair of double braces to initialize the extension point builder.
 
 ```java
-new ExtensionPointBuilder(BuyQuantityLimit.class) {{
+new ExtensionPointBuilder<BuyQuantityLimit>(BuyQuantityLimit.class) {{
     ...
 }}.buildAndRegister();
 ```
@@ -105,3 +105,36 @@ Yanwte container is the place where extension points and extensions are register
 Due to the complexity of bytecode instructions on primitive types. Yanwte currently doesn't support primitive types as the parameter types or the return type of an extension interface. But void return type is supported.
 
 # Spring Integration
+
+Integrating with Spring lets you inject resources managed by Spring into your extensions, like RPC services. To do this, place `YanwteSpringHook` as a bean in your Spring application context, and define your extensions as beans. It's done. But remember to give it the base package name of your program. This is **important**. Because if you give it wrong, it can affect other jars.
+
+Say I have a Maven project. All my classes are defined under `com.github.winteryoung.kotlintest`. Create `app.xml` under `src/main/resources`.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN 2.0//EN"
+        "http://www.springframework.org/dtd/spring-beans-2.0.dtd">
+<beans>
+    <bean class="com.github.winteryoung.yanwte.YanwteSpringHook">
+        <property name="basePackage" value="com.github.winteryoung.kotlintest"/>
+    </bean>
+    <bean class="com.github.winteryoung.kotlintest.DefaultBuyQuantity"/>
+</beans>
+```
+
+No need to define id for those beans. Next, start the Spring framework, run our business logic.
+
+```kotlin
+fun main(args: Array<String>) {
+    ClassPathXmlApplicationContext("app.xml").start()
+
+    ExtensionPointBuilder(BuyQuantityLimit::class.java).apply {
+        tree = extOfClass(DefaultBuyQuantity::class.java)
+    }.buildAndRegister()
+
+    val buyQuantityLimit = YanwteContainer.getExtensionPointByClass(BuyQuantityLimit::class.java)!!
+    val quantity = buyQuantityLimit.getQuantity(Context(), Merchandise(), User())
+
+    println(quantity)
+}
+```
