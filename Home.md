@@ -6,7 +6,7 @@ Maven:
 <dependency>
   <groupId>com.github.winteryoung</groupId>
   <artifactId>yanwte-core</artifactId>
-  <version>1.1.0</version>
+  <version>1.2.0-beta-1</version>
 </dependency>
 ```
 
