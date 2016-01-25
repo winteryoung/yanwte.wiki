@@ -98,7 +98,7 @@ This is bought from [jMock](http://www.jmock.org/). This expression allows us to
 
 ## Yanwte Container
 
-Yanwte container is the place where extension points and extensions are registered. An extension point must be registered in order to be used. One way to register is like the above example, invoking `buildAndRegister()` method of `ExtensionPointBuilder`. The other is invoking `ExtensionPointBuilder.build()` to get the instance of the extension point. Then manually register it by calling `YanwteContainer.registerExtensionPoint(extensionPoint)`, or `YanwteContainer.INSTANCE.registerExtensionPoint(extensionPoint)` if you use Java.
+Yanwte container is the place where extension points and extensions are registered. An extension point must be registered in order to be used. To register, invoking `buildAndRegister()` method of `ExtensionPointBuilder`.
 
 ## Restrictions
 
