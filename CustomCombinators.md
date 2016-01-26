@@ -30,3 +30,5 @@ fun ExtensionPointBuilder.chain(vararg nodes: Combinator): Combinator =
 ```
 
 It's done.
+
+If you use Java, the previous step should be define the `chain` method as a static method in a utility class. Then `static import` that method when you use it.
