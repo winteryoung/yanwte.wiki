@@ -1,12 +1,14 @@
 # Installation
 
+The current version of Yanwte is `1.2.0-beta-3`.
+
 Maven:
 
 ```xml
 <dependency>
   <groupId>com.github.winteryoung</groupId>
   <artifactId>yanwte-core</artifactId>
-  <version>1.2.0-beta-3</version>
+  <version>${yanwte-version}</version>
 </dependency>
 ```
 
@@ -108,7 +110,17 @@ Extension points and extensions of nested classes are not supported.
 
 # Spring Integration
 
-Integrating with Spring lets you inject resources managed by Spring into your extensions like RPC services. To do this, place `YanwteSpringHook` as a bean in your Spring application context, and define your extensions as beans. It's done. But remember to give it the base package name of your program. This is **important**. Because if you give it wrong, it can affect other jars.
+Integrating with Spring lets you inject resources managed by Spring into your extensions like RPC services. First please reference `yanwte-spring` in your pom.
+
+```xml
+<dependency>
+  <groupId>com.github.winteryoung</groupId>
+  <artifactId>yanwte-spring</artifactId>
+  <version>${yanwte-version}</version>
+</dependency>
+```
+
+The define a bean of type `YanwteSpringHook` in your Spring application context, and define your extensions as beans. It's done. But remember to give it the base package name of your program. This is **important**. Because if you give it wrong, it can affect other jars.
 
 Say I have a Maven project. All my classes are defined under `com.github.winteryoung.kotlintest`. Create `app.xml` under `src/main/resources`.
 
@@ -223,7 +235,7 @@ The initializer is called once and the result is cached afterwards. So it won't 
 
 Besides getting the data extension of this extension space, you may want to get the data extension of another extension space by calling `DataExtensionPoint.getDataExtension(extensionSpaceName: String)`. This overload gets the data extension of the given extension space. `extensionSpaceName` is the fully qualified package name.
 
-But be warned, only a *friend* can access an extension space's data extension. That's kind of the friend mechanism in C++. The operation need to be authorized. To authorize other extension spaces to access your private data extensions, place a class called `ExtensionSpace` in your extension space.
+But be warned, only a *friend* can access the data extension of an extension space. That's kind of like the friend mechanism in C++. The operation need to be authorized. To authorize other extension spaces to access your private data extensions, place a class called `ExtensionSpace` in your extension space.
 
 ```kotlin
 class ExtensionSpace : YanwteExtensionSpace() {
