@@ -104,6 +104,8 @@ Yanwte container is the place where extension points and extensions are register
 
 Due to the complexity of bytecode instructions on primitive types. Yanwte currently doesn't support primitive types as the parameter types or the return type of an extension interface. But void return type is supported.
 
+Extension points and extensions of nested classes are not supported.
+
 # Spring Integration
 
 Integrating with Spring lets you inject resources managed by Spring into your extensions like RPC services. To do this, place `YanwteSpringHook` as a bean in your Spring application context, and define your extensions as beans. It's done. But remember to give it the base package name of your program. This is **important**. Because if you give it wrong, it can affect other jars.
