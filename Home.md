@@ -140,3 +140,22 @@ fun main(args: Array<String>) {
     println(quantity)
 }
 ```
+
+# Business Shelf
+
+With proper package organization, you can view your business logic in two ways.
+
+* The extension point view
+* The extension space view (extension package, illustrated at the [next chapter](#extension-spaces))
+
+We call it a business shelf. This way, we view the core process of your app as a relatively stable thing. Changes are usually done by adding more extensions to your app, if you have dug enough holes (extension points).
+
+Book shelves can be nested. A book in a book shelf can be a book shelf itself. Meaning, we can create extension points in our extensions. Thus, application complexity can be split and managed in a feasible way (like trees, I love trees).
+
+[[images/bizShelf.png]]
+
+# Extension Spaces
+
+A extension space is a Java/Kotlin package that contains your extensions. You can group your extension into different spaces (packages) according to the nature of your business.
+
+# Data Extensions
