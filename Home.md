@@ -120,7 +120,7 @@ Integrating with Spring lets you inject resources managed by Spring into your ex
 </dependency>
 ```
 
-The define a bean of type `YanwteSpringHook` in your Spring application context, and define your extensions as beans. It's done. But remember to give it the base package name of your program. This is **important**. Because if you give it wrong, it can affect other jars.
+Define a bean of type `YanwteSpringHook` in your Spring application context, and define your extensions as beans. It's done. But remember to give it the base package name of your program. This is **important**. Because if you give it wrong, it can affect other jars.
 
 Say I have a Maven project. All my classes are defined under `com.github.winteryoung.kotlintest`. Create `app.xml` under `src/main/resources`.
 
