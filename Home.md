@@ -246,3 +246,21 @@ class ExtensionSpace : YanwteExtensionSpace() {
 ```
 
 That's the code we seen in the chapter [Extension Spaces](#extension-spaces). It says, allow the extensions in "integrationTests.mixedTest.extspace2" to access the data extensions of this extension space. By default, if you don't declare such a class in your package, no access control will be imposed.
+
+## Data Extensions in Java
+
+Kotlin supports method implementation code in interfaces while Java doesn't. So if you implement `DataExtensionPoint`, you have to provide the implementation for the interface. Here is how to do it.
+
+```java
+public class Order implements DataExtensionPoint {
+    @Override
+    public <T> T getDataExtension() {
+        return DataExtensionPoint.DefaultImpls.getDataExtension(this);
+    } 
+    
+    @Override
+    public <T> T getDataExtension(String extSpaceName) {
+        return DataExtensionPoint.DefaultImpls.getDataExtension(this, extSpaceName);
+    }
+}
+```
