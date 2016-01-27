@@ -249,7 +249,14 @@ That's the code we seen in the chapter [Extension Spaces](#extension-spaces). It
 
 ## Data Extensions in Java
 
-Kotlin supports method implementation code in interfaces while Java doesn't. So if you implement `DataExtensionPoint`, you have to provide the implementation for the interface. Here is how to do it.
+Kotlin supports method implementation code in interfaces while Java doesn't. So if you implement `DataExtensionPoint`, you have to provide the implementation for the interface. To simplify things, Yanwte provides an abstract class, `BaseDataExtensionPoint4J`. So now the `Order` class just inherits from this class.
+
+```java
+public class Order extends BaseDataExtensionPoint4J {
+}
+```
+
+Or, if you already have a base class, you have to use an interface, you can do the following. But be warned, the following approach is tightly bound to the implementation details of Kotlin, and it may change someday.
 
 ```java
 public class Order implements DataExtensionPoint {
