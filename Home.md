@@ -1,6 +1,6 @@
 # Installation
 
-The current version of Yanwte is `1.2.0-beta-4`.
+The current version of Yanwte is `1.2.0-beta-5`.
 
 Maven:
 
@@ -52,16 +52,18 @@ class BuyQuantityFromService implements BuyQuantityLimit {
 }
 ```
 
-The traditional way is to choose an extension based on the current runtime context. This process is done by each extension itself. The way it works is exactly the way the chain of reponsibility works.
+The traditional way is to choose an extension based on the current runtime context. This process is done by each extension itself. The way it works is exactly the way the chain of responsibility works.
 
 Kotlin
 ```kotlin
-ExtensionPointBuilder(BuyQuantityLimit::class.java).apply {
-    tree = chain(
-            extOfClass(BuyQuantityFromService::class.java),
-            extOfClass(DefaultBuyQuantity::class.java)
-    )
-}.buildAndRegister()
+class BuyQuantityLimitProvider : ExtensionPointProvider() {
+    override fun tree(): Combinator {
+        return chain(
+                extOfClass(BuyQuantityFromService::class.java),
+                extOfClass(DefaultBuyQuantity::class.java)
+        )
+    }
+}
 
 val buyQuantityLimit = YanwteContainer.getExtensionPointByClass(BuyQuantityLimit::class.java)!!
 val quantity = buyQuantityLimit.getQuantity(context, merchandise, buyer)
@@ -69,12 +71,15 @@ val quantity = buyQuantityLimit.getQuantity(context, merchandise, buyer)
 
 Java
 ```java
-new ExtensionPointBuilder<BuyQuantityLimit>(BuyQuantityLimit.class) {{
-    setTree(chain(
-            extOfClass(BuyQuantityFromService.class),
-            extOfClass(DefaultBuyQuantity.class)
-    ));
-}}.buildAndRegister();
+public class BuyQuantityLimitProvider extends ExtensionPointProvider {
+    @Override
+    protected Combinator tree() {
+        return chain(
+                extOfClass(BuyQuantityFromService.class),
+                extOfClass(DefaultBuyQuantity.class)
+        );
+    }
+}
 
 BuyQuantityLimit buyQuantityLimit = YanwteContainer.INSTANCE.getExtensionPointByClass(BuyQuantityLimit.class);
 int quantity = buyQuantityLimit.getQuantity(context, merchandise, buyer);
@@ -82,25 +87,11 @@ int quantity = buyQuantityLimit.getQuantity(context, merchandise, buyer);
 
 If `BuyQuantityLimitFromService` returns a non-null value, `buyQuantityLimit` returns that value. If `BuyQuantityLimitFromService` returns null, `buyQuantityLimit` returns the value returned by `DefaultBuyQuantity`. Like chain of reponsibility, it has the effect of short-circuit.
 
-`chain` is just one of the combinators. Other combinators like `mapReduce` enables you to do custom compositions to extensions. If you want some combinator that doesn't appear in Yanwte, [you can define your own](CustomCombinators). Refer to [combintors](Combinators) to see the complete list of embedded combinators. In essence, these combinators can form a single combinator that is arbitrarily complex to suit your needs.
+`chain` is just one of the combinators. Other combinators like `mapReduce` enables you to do custom compositions to extensions. If you want some combinator that doesn't appear in Yanwte, [you can define your own](CustomCombinators). Refer to [combinators](Combinators) to see the complete list of embedded combinators. In essence, these combinators can form a single combinator that is arbitrarily complex to suit your needs.
 
-## Extension Point Builder
+## Extension Point Providers
 
-As illustrated by the above example, `ExtensionPointBuilder` is the tool to link the combinator to the SAM interface you defined. Invoke `buildAndRegister()` at the end to register the extension point (containing the combinator) to the Yanwte container. Yanwte container is the place where extension points (logically represents the SAM interface), extensions are registered, so the Yanwte can know how to find them.
-
-Note the Java example uses a pair of double braces to initialize the extension point builder.
-
-```java
-new ExtensionPointBuilder<BuyQuantityLimit>(BuyQuantityLimit.class) {{
-    ...
-}}.buildAndRegister();
-```
-
-This is bought from [jMock](http://www.jmock.org/). This expression allows us to write some initialization code and invoking the members of `ExtensionPointBuilder`.
-
-## Yanwte Container
-
-Yanwte container is the place where extension points and extensions are registered. An extension point must be registered in order to be used. To register, invoking `buildAndRegister()` method of `ExtensionPointBuilder`.
+As illustrated by the above example, `ExtensionPointProvider` is the tool to link the combinator to the SAM interface you defined. A provider must have the name like *ExtensionPointName + Provider*. For example, the above example, the extension point interface is `BuyQuantityLimit`, then the provider name must be `BuyQuantityLimitProvider`, and be in the same package. That way, Yanwte can find the provider. Then we can retrieve the extension point instance through `YanwteContainer.getExtensionPoint`.
 
 ## Restrictions
 
