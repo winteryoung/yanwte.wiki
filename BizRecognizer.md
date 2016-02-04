@@ -20,7 +20,8 @@ class BizRecognizer : YanwteBizRecognizer {
 Place this class in your package. Next in the extensions, you no longer need to see if the order is a Kindle book.
 
 ```kotlin
-class KindleBookBuyQuantityLimit {
+class KindleBookBuyQuantityLimit implements BuyQuantityLimit {
+    @Override
     fun getBuyQuantityLimit(order: Order): Integer {
         return 1 as Integer // Since it must be a Kindle book, we just return the result
     }
