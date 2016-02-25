@@ -68,7 +68,7 @@ val quantity = buyQuantityLimit.getQuantity(context, merchandise, buyer)
 
 This is how you define priority, using the `chain` combinator. This combinator is effectively the same as the chain of responsibility design pattern.
 
-There are other combinators. Please see the [[combinators|Combinators]] chapter.
+There are other combinators. Please see the [[Reference#combinators]] chapter.
 
 ## ExtensionPointProvider
 
