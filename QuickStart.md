@@ -1,8 +1,10 @@
+# Quick Start
+
 Yanwte doesn't require you to do any setup on startup. Require Yanwte in the POM, that's it.
 
-# Combinators
+## Combinators
 
-## Intention
+### Intention
 
 [JDK ServiceLoader][serviceloader] provides a way of retrieving the implementation array for a specific interface. But, like Eclipse, there's no way to define what is the relationship between the implementations. How they cooperate together to fulfill the interface is unknown. It's up to the user that got the array to decide.
 
@@ -10,7 +12,7 @@ Yanwte doesn't require you to do any setup on startup. Require Yanwte in the POM
 
 This is has an inconvenient point. Suppose I released an interface as an SPI. I don't need to open it fully to others. I want to keep some control. This is especially useful for platforms in large corporations where inter-department development is often.
 
-## Solution
+### Solution
 
 Define a tree to describe the relationship between the implementations of a specific SAM (single abstract method) interface. The tree and any of its sub trees satisfies that given an input, it will output a value or null.
 
@@ -68,13 +70,13 @@ This is how you define priority, using the `chain` combinator. This combinator i
 
 There are other combinators. Please see the [[combinators|Combinators]] chapter.
 
-# ExtensionPointProvider
+## ExtensionPointProvider
 
-## Intention
+### Intention
 
 The combinators need a place to be used, and that's `ExtensionPointProvider`. `ExtensionPointProvider` is the thing that connects your SAM interface with your implementations, and it's where the relationships of the implementations are defined.
 
-## Solution
+### Solution
 
 We've already seen it in the above code. It was written in Kotlin. Let's see it in Java.
 
