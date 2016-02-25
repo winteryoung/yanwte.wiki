@@ -1,6 +1,6 @@
 # How to Write Your Custom Combinators
 
-If you use Kotlin, use Kotlin's extension method to extend `ExtensionPointBuilder` class, add combinator methods to it. If you use Java, define an utility class and put your combinators there. You can static import them when you use `ExtensionPointBuilder`. Kotlin example is given.
+If you use Kotlin, use Kotlin's extension method to extend `ExtensionPointProvider` class, add combinator methods to it. If you use Java, define an utility class and put your combinators there. You can static import them when you use `ExtensionPointProvider`. Kotlin example is given.
 
 Suppose Yanwte doesn't have the chain combinator, let's define it ourselves.
 
@@ -22,10 +22,10 @@ internal class ChainCombinator(
 }
 ```
 
-What you need to do now is to add a synatx sugar method to `ExtensionPointBuilder`.
+What you need to do now is to add a synatx sugar method to `ExtensionPointProvider`.
 
 ```kotlin
-fun ExtensionPointBuilder.chain(vararg nodes: Combinator): Combinator =
+fun ExtensionPointProvider.chain(vararg nodes: Combinator): Combinator =
     ChainCombinator(extensionPointName, nodes.toList())
 ```
 
