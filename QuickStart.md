@@ -95,7 +95,7 @@ BuyQuantityLimit buyQuantityLimit = YanwteContainer.INSTANCE.getExtensionPointBy
 int quantity = buyQuantityLimit.getQuantity(context, merchandise, buyer);
 ```
 
-# Restrictions
+## Restrictions
 
 Due to the complexity of byte code instructions on primitive types. Yanwte currently doesn't support primitive types as the parameter types or the return type of an extension interface. But void return type is supported.
 
