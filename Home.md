@@ -1,6 +1,6 @@
 # Installation
 
-The current version of Yanwte is `1.2.0-beta-6`.
+The current version of Yanwte is `1.2.0-beta-7`.
 
 Maven:
 
