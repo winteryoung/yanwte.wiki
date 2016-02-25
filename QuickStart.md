@@ -1,8 +1,20 @@
-# Introduction
+Yanwte doesn't require you to do any setup on startup. Require Yanwte in the POM, that's it.
 
-## Combinators
+# Combinators
 
-In business programs, we typically face the problem of extending existing programs. To extend your program, you have to have a point to extend from. The standard way is to define such a point as an interface, called extension point. Say we have an extension point that needs to calculate the maximum quantity that a person can buy.
+## Intention
+
+[JDK ServiceLoader][serviceloader] provides a way of retrieving the implementation array for a specific interface. But, like Eclipse, there's no way to define what is the relationship between the implementations. How they cooperate together to fulfill the interface is unknown. It's up to the user that got the array to decide.
+
+[serviceloader]: https://docs.oracle.com/javase/8/docs/api/java/util/ServiceLoader.html
+
+This is has an inconvenient point. Suppose I released an interface as an SPI. I don't need to open it fully to others. I want to keep some control. This is especially useful for platforms in large corporations where inter-department development is often.
+
+## Solution
+
+Define a tree to describe the relationship between the implementations of a specific SAM (single abstract method) interface. The tree and any of its sub trees satisfies that given an input, it will output a value or null.
+
+Example. In an e-commerce system, we need to constrain how much quantity of a commodity a customer can buy at most, at one time.
 
 ```java
 public interface BuyQuantityLimit {
@@ -10,9 +22,7 @@ public interface BuyQuantityLimit {
 }
 ```
 
-**Note**, only SAM (single abstract method) interfaces are supported as extension points.
-
-You may choose an implementation that returns the default value, let's call it an extension.
+As the maintainer of the platform, you have a default implementation that doesn't constrain the quantity.
 
 ```java
 class DefaultBuyQuantity implements BuyQuantityLimit {
@@ -22,7 +32,7 @@ class DefaultBuyQuantity implements BuyQuantityLimit {
 }
 ```
 
-Or you may choose an extension that returns the quantity from a service.
+Then a colleague from another department needs to query the constraint by a RPC.
 
 ```java
 class BuyQuantityFromService implements BuyQuantityLimit {
@@ -38,9 +48,8 @@ class BuyQuantityFromService implements BuyQuantityLimit {
 }
 ```
 
-The traditional way is to choose an extension based on the current runtime context. This process is done by each extension itself. The way it works is exactly the way the chain of responsibility works.
+As the maintainer of the platform, you know your colleague's implementation takes precedence over the default. (in Kotlin code)
 
-Kotlin
 ```kotlin
 class BuyQuantityLimitProvider : ExtensionPointProvider() {
     override fun tree(): Combinator {
@@ -55,7 +64,20 @@ val buyQuantityLimit = YanwteContainer.getExtensionPointByClass(BuyQuantityLimit
 val quantity = buyQuantityLimit.getQuantity(context, merchandise, buyer)
 ```
 
-Java
+This is how you define priority, using the `chain` combinator. This combinator is effectively the same as the chain of responsibility design pattern.
+
+There are other combinators. Please see the [[combinators|Combinators]] chapter.
+
+# ExtensionPointProvider
+
+## Intention
+
+The combinators need a place to be used, and that's `ExtensionPointProvider`. `ExtensionPointProvider` is the thing that connects your SAM interface with your implementations, and it's where the relationships of the implementations are defined.
+
+## Solution
+
+We've already seen it in the above code. It was written in Kotlin. Let's see it in Java.
+
 ```java
 public class BuyQuantityLimitProvider extends ExtensionPointProvider {
     @Override
@@ -71,15 +93,7 @@ BuyQuantityLimit buyQuantityLimit = YanwteContainer.INSTANCE.getExtensionPointBy
 int quantity = buyQuantityLimit.getQuantity(context, merchandise, buyer);
 ```
 
-If `BuyQuantityLimitFromService` returns a non-null value, `buyQuantityLimit` returns that value. If `BuyQuantityLimitFromService` returns null, `buyQuantityLimit` returns the value returned by `DefaultBuyQuantity`. Like chain of reponsibility, it has the effect of short-circuit.
-
-`chain` is just one of the combinators. Other combinators like `mapReduce` enables you to do custom compositions to extensions. If you want some combinator that doesn't appear in Yanwte, [[you can define your own|CustomCombinators]]. Refer to [[combinators|Combinators]] to see the complete list of embedded combinators. In essence, these combinators can form a single combinator that is arbitrarily complex to suit your needs.
-
-## Extension Point Providers
-
-As illustrated by the above example, `ExtensionPointProvider` is the tool to link the combinator to the SAM interface you defined. A provider must have the name like *ExtensionPointName + Provider*. For example, the above example, the extension point interface is `BuyQuantityLimit`, then the provider name must be `BuyQuantityLimitProvider`, and be in the same package. That way, Yanwte can find the provider. Then we can retrieve the extension point instance through `YanwteContainer.getExtensionPointByClass`.
-
-## Restrictions
+# Restrictions
 
 Due to the complexity of byte code instructions on primitive types. Yanwte currently doesn't support primitive types as the parameter types or the return type of an extension interface. But void return type is supported.
 
