@@ -1,3 +1,6 @@
+[[Quick Start|QuickStart]]
+[[Reference]]
+
 # Installation
 
 The current version of Yanwte is `1.2.0-beta-6`.
