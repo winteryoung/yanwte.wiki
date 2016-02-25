@@ -1,5 +1,6 @@
 [[Quick Start|QuickStart]]
-[[Reference]]
+
+[[Reference|Reference]]
 
 # Installation
 
