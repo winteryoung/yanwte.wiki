@@ -131,10 +131,6 @@ Note no need to define ids for those beans. Next, start the Spring framework, ru
 fun main(args: Array<String>) {
     ClassPathXmlApplicationContext("app.xml").start()
 
-    ExtensionPointBuilder(BuyQuantityLimit::class.java).apply {
-        tree = extOfClass(DefaultBuyQuantity::class.java)
-    }.buildAndRegister()
-
     val buyQuantityLimit = YanwteContainer.getExtensionPointByClass(BuyQuantityLimit::class.java)!!
     val quantity = buyQuantityLimit.getQuantity(Context(), Merchandise(), User())
 
