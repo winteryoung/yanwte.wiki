@@ -3,7 +3,7 @@
 
 # Installation
 
-http://search.maven.org/#search%7Cga%7C1%7Cyanwte-core
+http://repo.caimi-inc.com/nexus/#nexus-search;gav~com.github.winteryoung~yanwte-core~~~
 
 Maven:
 
