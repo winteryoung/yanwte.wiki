@@ -91,7 +91,7 @@ public class BuyQuantityLimitProvider extends ExtensionPointProvider {
     }
 }
 
-BuyQuantityLimit buyQuantityLimit = YanwteContainer.INSTANCE.getExtensionPointByClass(BuyQuantityLimit.class);
+BuyQuantityLimit buyQuantityLimit = YanwteContainer.getExtensionPointByClass(BuyQuantityLimit.class);
 int quantity = buyQuantityLimit.getQuantity(context, merchandise, buyer);
 ```
 
