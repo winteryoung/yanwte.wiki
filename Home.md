@@ -10,7 +10,7 @@ Maven:
 ```xml
 <dependency>
   <groupId>com.github.winteryoung</groupId>
-  <artifactId>yanwte-core</artifactId>
+  <artifactId>yanwte-spring</artifactId>
   <version>${yanwte-version}</version>
 </dependency>
 ```
