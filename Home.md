@@ -14,3 +14,9 @@ Maven:
   <version>${yanwte-version}</version>
 </dependency>
 ```
+
+# Example
+
+https://github.com/winteryoung/yanwte-demo
+
+This example uses a spring boot project to demonstrate how to use yanwte. You should be able to use yanwte right after seeing it.
